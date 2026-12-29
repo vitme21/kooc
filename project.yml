@@ -1,0 +1,29 @@
+name: DirectWidget
+options:
+  bundleIdPrefix: com.mike
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  DirectWidget:
+    type: application
+    platform: iOS
+    sources: [DirectWidget]
+    dependencies:
+      - target: DirectWidgetExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mike.directwidget
+        INFOPLIST_FILE: DirectWidget/Info.plist
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+  DirectWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources: [DirectWidgetExtension]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mike.directwidget.widget
+        INFOPLIST_FILE: DirectWidgetExtension/Info.plist
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
