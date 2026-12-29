@@ -175,18 +175,14 @@ struct CellView: View {
     }
 
     var tile: some View {
-        VStack(spacing: 4) {
+        ZStack {
+            Circle().fill(choice.color)
             Image(systemName: choice.symbol)
-                .font(.title2)
+                .font(.system(size: 26, weight: .semibold))
                 .foregroundStyle(.white)
-            if !slot.label.isEmpty {
-                Text(slot.label)
-                    .font(.caption2)
-                    .foregroundStyle(.white)
-            }
         }
+        .padding(6)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(choice.color, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
@@ -197,13 +193,14 @@ struct GridWidgetEntryView: View {
     var body: some View {
         let columns = family == .systemMedium ? 4 : 3
         let count = family == .systemMedium ? 8 : 9
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: columns), spacing: 10) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: columns), spacing: 6) {
             ForEach(Array(entry.slots.prefix(count).enumerated()), id: \.offset) { _, choice in
                 CellView(slot: choice)
                     .aspectRatio(1, contentMode: .fit)
             }
         }
-        .containerBackground(.background, for: .widget)
+        .padding(10)
+        .containerBackground(.ultraThinMaterial, for: .widget)
     }
 }
 
