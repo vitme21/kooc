@@ -7,7 +7,7 @@ struct DirectWidgetApp: App {
             VStack(spacing: 12) {
                 Text("直达小组件")
                     .font(.title2.bold())
-                Text("长按桌面添加「训练计划直达」小组件，点一下直接进 Muse 训练计划空间。")
+                Text("长按桌面添加「九宫格直达」小组件，点格子直接打开对应 App。长按小组件可编辑每个格子的目标。")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
             }
