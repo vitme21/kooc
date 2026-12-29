@@ -168,8 +168,7 @@ struct CellView: View {
 
     var body: some View {
         if let url = slot.url {
-            Button(intent: OpenURLIntent(url)) { tile }
-                .buttonStyle(.plain)
+            Link(destination: url) { tile }
         } else {
             tile.opacity(0.4)
         }
