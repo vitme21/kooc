@@ -17,6 +17,9 @@ targets:
         INFOPLIST_FILE: DirectWidget/Info.plist
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "2"
   DirectWidgetExtension:
     type: app-extension
     platform: iOS
